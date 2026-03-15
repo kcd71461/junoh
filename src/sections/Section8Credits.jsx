@@ -5,7 +5,7 @@ import { wedding } from '../data/wedding'
 import { useAudioContext } from '../contexts/AudioContext'
 
 const credits = [
-  { role: '제작', name: '준오를 10년간 짝사랑한 남자, 김창덕' },
+  { role: '제작', name: '준오를 18년간 짝사랑한 남자, 김창덕' },
   { role: '감독/각본/미술/잡일', name: '김창덕' },
   { role: '주연', name: '박준오 (본인은 모름)' },
   { role: '조연', name: '김희래 (준오를 빼앗아간 여자)' },
@@ -43,7 +43,7 @@ export default function Section8Credits() {
           objectType: 'feed',
           content: {
             title: '준오를 짝사랑한 남자의 마지막 고백',
-            description: '10년간 짝사랑한 친구가 결혼한다.',
+            description: '18년간 짝사랑한 친구가 결혼한다.',
             imageUrl: window.location.origin + '/junoh/og-image.png',
             link: { mobileWebUrl: window.location.href, webUrl: window.location.href },
           },

@@ -17,7 +17,7 @@ export default function Section2HighSchool() {
       <div className="section__sticky" style={{ filter: 'sepia(0.3)' }}>
         {progress < 0.5 && (
           <div className="section__content monologue--dark">
-            <TypeWriter text="2012년. 옥야고등학교 1학년 4반." progress={progress} startAt={0.02} endAt={0.15} />
+            <TypeWriter text="2008년. 옥야고등학교 1학년 4반." progress={progress} startAt={0.02} endAt={0.15} />
             <TypeWriter text="그 녀석은 언제나 웃고 있었다." progress={progress} startAt={0.18} endAt={0.3} />
             {progress > 0.2 && (
               <div style={{ marginTop: 'var(--sp-xl)', opacity: Math.min(1, (progress - 0.2) * 5), position: 'relative', display: 'inline-block' }}>
