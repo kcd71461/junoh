@@ -614,10 +614,16 @@ button {
    ══════════════════════════════════════ */
 
 .wedding-info {
-  max-width: 480px;
+  max-width: 520px;
   margin: 0 auto;
   padding: var(--sp-3xl) var(--sp-lg);
   color: var(--text-dark);
+}
+
+@media (min-width: 768px) {
+  .wedding-info {
+    max-width: 580px;
+  }
 }
 
 .wedding-info__divider {
