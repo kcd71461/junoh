@@ -48,7 +48,7 @@ export default function Section6Truth() {
           <TypeWriter text="사실 알고 있었다." progress={progress} startAt={0.05} endAt={0.15} />
           <TypeWriter text="준오가 웃는 이유가 나 때문이 아니라는 걸." progress={progress} startAt={0.18} endAt={0.3} />
           <TypeWriter text="야자실에서 잠든 네 옆에서," progress={progress} startAt={0.35} endAt={0.43} />
-          <TypeWriter text="미국에서 돌아와 다시 네 옆에 앉았을 때," progress={progress} startAt={0.45} endAt={0.55} />
+          <TypeWriter text="미국에서 돌아온 네가 다시 내 옆에 앉았을 때," progress={progress} startAt={0.45} endAt={0.55} />
           <TypeWriter text="새벽에 네 잠버릇을 피하며 누워있을 때도," progress={progress} startAt={0.57} endAt={0.67} />
           <TypeWriter text="나는 그냥... 네 옆에 있는 게 좋았다." progress={progress} startAt={0.72} endAt={0.82} />
           {progress > 0.75 && (

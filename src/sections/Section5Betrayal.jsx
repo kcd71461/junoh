@@ -31,7 +31,7 @@ export default function Section5Betrayal() {
         )}
         {progress > 0.4 && progress < 0.7 && (
           <div style={{ position: 'relative', marginTop: '1.5rem' }}>
-            <img src="/junoh/images/IMG_2152.webp" alt="브이 셀카" style={{ maxWidth: '250px', borderRadius: '8px', filter: 'grayscale(100%)', opacity: Math.min(1, (progress - 0.4) * 5) }} />
+            <img src="/junoh/images/20221217_152102.webp" alt="오사카성 셋이서" style={{ maxWidth: '280px', borderRadius: '8px', filter: 'grayscale(100%)', opacity: Math.min(1, (progress - 0.4) * 5) }} />
             {progress > 0.48 && (
               <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
                 <line x1="10%" y1="10%" x2="90%" y2="90%" stroke="#e94560" strokeWidth="3" opacity="0.7" />

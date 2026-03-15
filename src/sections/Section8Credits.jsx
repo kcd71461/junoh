@@ -9,7 +9,6 @@ const credits = [
   { role: '감독/각본/미술/잡일', name: '김창덕' },
   { role: '주연', name: '박준오 (본인은 모름)' },
   { role: '조연', name: '김희래 (준오를 빼앗아간 여자)' },
-  { role: '엑스트라', name: '옥야고등학교 1학년 4반 여러분' },
 ]
 
 const disclaimer = [

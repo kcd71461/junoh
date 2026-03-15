@@ -33,8 +33,8 @@ export default function Section2HighSchool() {
               <div style={{ marginTop: '2rem', opacity: Math.min(1, (progress - 0.2) * 5), position: 'relative', display: 'inline-block' }}>
                 <img src="/junoh/images/DSC_0039.webp" alt="고교 졸업식" style={{ maxWidth: '90%', maxHeight: '50vh', borderRadius: '4px' }} />
                 {progress > 0.35 && (
-                  <span className="handwriting" style={{ position: 'absolute', top: '20%', right: '-60px', color: '#e94560', fontSize: '1.2rem', animation: 'fadeIn 0.5s ease' }}>
-                    ← 이 녀석
+                  <span className="handwriting" style={{ position: 'absolute', bottom: '25%', left: '15%', color: '#e94560', fontSize: '1.2rem', animation: 'fadeIn 0.5s ease' }}>
+                    ↑ 이 녀석
                   </span>
                 )}
               </div>

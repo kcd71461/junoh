@@ -17,7 +17,7 @@ export default function Section3Reunion() {
         )}
         <div style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <TypeWriter text="몇 년이 흘렀다." progress={progress} startAt={0.05} endAt={0.15} />
-          <TypeWriter text="미국에서 돌아온 나는, 다시 준오 옆에 있었다." progress={progress} startAt={0.18} endAt={0.35} />
+          <TypeWriter text="미국에서 돌아온 준오는, 다시 내 옆에 있었다." progress={progress} startAt={0.18} endAt={0.35} />
           {progress > 0.35 && (
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2rem', opacity: Math.min(1, (progress - 0.35) * 5) }}>
               <img src="/junoh/images/20211029_191015.webp" alt="둘이 식당에서" style={{ maxWidth: '45%', borderRadius: '8px' }} />
