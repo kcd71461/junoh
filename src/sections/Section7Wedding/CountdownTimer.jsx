@@ -9,9 +9,9 @@ export function CountdownTimer() {
     return () => clearInterval(timer)
   }, [])
   return (
-    <div style={{ textAlign: 'center', margin: '2rem 0' }}>
-      <p style={{ fontSize: 'var(--font-size-xl)', fontWeight: 300, color: '#333' }}>{formatCountdown(dday)}</p>
-      <p style={{ fontSize: '0.9rem', color: '#999', marginTop: '0.5rem' }}>2026년 5월 23일 토요일 오후 2시 20분</p>
+    <div className="countdown">
+      <p className="countdown__number">{formatCountdown(dday)}</p>
+      <p className="countdown__date">2026년 5월 23일 토요일 오후 2시 20분</p>
     </div>
   )
 }

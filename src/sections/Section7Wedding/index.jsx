@@ -31,28 +31,28 @@ export default function Section7Wedding() {
   }, [progress > 0.01])
 
   return (
-    <section ref={sectionRef} className="section" style={{ minHeight: '100vh', background: 'linear-gradient(to bottom, #f39c12, #ffecd2)', paddingBottom: '4rem' }}>
+    <section ref={sectionRef} className="section" style={{ minHeight: '100vh', background: 'linear-gradient(to bottom, var(--gold-1), var(--cream))', paddingBottom: 'var(--sp-2xl)' }}>
       <ParticleCanvas mode="petals" count={80} direction="down" />
-      <div style={{ position: 'relative', zIndex: 1, maxWidth: '480px', margin: '0 auto', padding: '4rem 1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '3rem', color: '#333' }}>
+      <div className="wedding-info">
+        <div className="section__content" style={{ marginBottom: 'var(--sp-2xl)' }}>
           {lines.map((line, i) => <TypeWriter key={i} text={line.text} progress={progress} startAt={line.start} endAt={line.end} />)}
         </div>
-        <h2 style={{ textAlign: 'center', fontSize: 'var(--font-size-2xl)', fontWeight: 300, color: '#333', margin: '2rem 0' }}>
+        <h2 className="wedding-info__couple">
           박준오 ♥ 김희래
         </h2>
-        <div style={{ textAlign: 'center', margin: '2rem 0' }}>
-          <img src="/junoh/images/IMG_3610.webp" alt="단체사진" style={{ maxWidth: '100%', borderRadius: '8px', border: '8px solid #fff', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }} />
+        <div style={{ textAlign: 'center', margin: 'var(--sp-xl) 0' }}>
+          <img src="/junoh/images/IMG_3610.webp" alt="단체사진" className="wedding-info__photo" />
         </div>
         <CountdownTimer />
-        <hr style={{ border: 'none', borderTop: '1px solid #e0d5c5', margin: '2rem 0' }} />
+        <hr className="wedding-info__divider" />
         <Greeting />
-        <hr style={{ border: 'none', borderTop: '1px solid #e0d5c5', margin: '2rem 0' }} />
+        <hr className="wedding-info__divider" />
         <Gallery />
-        <hr style={{ border: 'none', borderTop: '1px solid #e0d5c5', margin: '2rem 0' }} />
+        <hr className="wedding-info__divider" />
         <AccountInfo />
-        <hr style={{ border: 'none', borderTop: '1px solid #e0d5c5', margin: '2rem 0' }} />
+        <hr className="wedding-info__divider" />
         <LocationMap />
-        <hr style={{ border: 'none', borderTop: '1px solid #e0d5c5', margin: '2rem 0' }} />
+        <hr className="wedding-info__divider" />
         <Guestbook />
       </div>
     </section>

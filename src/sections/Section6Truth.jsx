@@ -15,17 +15,19 @@ export default function Section6Truth() {
     if (progress > 0.01 && progress < 0.05) playBgm('piano')
   }, [progress > 0.01])
 
+  // Color interpolation from blue-1 (#0f1628) to gold tones using token base values
+  const bgColor = progress < 0.5
+    ? 'var(--blue-1)'
+    : `rgb(${Math.round(15 + (243-15)*(progress-0.5)*2)}, ${Math.round(22 + (156-22)*(progress-0.5)*2)}, ${Math.round(40 + (18-40)*(progress-0.5)*2)})`
+
   return (
     <section ref={sectionRef} className="section" style={{
       height: '400vh',
-      background: progress < 0.5 ? '#16213e' : `rgb(${Math.round(22 + (243-22)*(progress-0.5)*2)}, ${Math.round(33 + (156-33)*(progress-0.5)*2)}, ${Math.round(62 + (18-62)*(progress-0.5)*2)})`,
+      background: bgColor,
       transition: 'background 1.2s ease',
     }}>
       <ParticleCanvas mode={particleMode} count={150} />
-      <div style={{
-        position: 'sticky', top: 0, height: '100vh',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 2rem',
-      }}>
+      <div className="section__sticky">
         {progress < 0.3 && (
           <div style={{
             position: 'absolute', inset: 0,
@@ -33,18 +35,18 @@ export default function Section6Truth() {
             filter: `blur(${Math.max(0, (0.15 - progress) * 50)}px)`, opacity: Math.min(0.6, progress * 3),
           }} />
         )}
-        {/* Floating polaroids */}
+        {/* Floating polaroids — larger and better positioned */}
         {progress > 0.35 && progress < 0.7 && (
           <>
-            <div style={{ position: 'absolute', left: '5%', top: `${30 + progress * 20}%`, opacity: 0.4, transform: 'rotate(-8deg) scale(0.35)' }}>
+            <div style={{ position: 'absolute', left: '2%', bottom: '15%', opacity: 0.25, transform: 'rotate(-6deg) scale(0.5)', transition: 'opacity 1s' }}>
               <Polaroid src="/junoh/images/IMG_0319.webp" alt="야자실" />
             </div>
-            <div style={{ position: 'absolute', right: '5%', top: `${40 + progress * 15}%`, opacity: 0.3, transform: 'rotate(5deg) scale(0.3)' }}>
+            <div style={{ position: 'absolute', right: '2%', bottom: '20%', opacity: 0.2, transform: 'rotate(4deg) scale(0.45)', transition: 'opacity 1s' }}>
               <Polaroid src="/junoh/images/20211029_191015.webp" alt="식당" />
             </div>
           </>
         )}
-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+        <div className="section__content">
           <TypeWriter text="사실 알고 있었다." progress={progress} startAt={0.05} endAt={0.15} />
           <TypeWriter text="준오가 웃는 이유가 나 때문이 아니라는 걸." progress={progress} startAt={0.18} endAt={0.3} />
           <TypeWriter text="야자실에서 잠든 네 옆에서," progress={progress} startAt={0.35} endAt={0.43} />
@@ -52,8 +54,8 @@ export default function Section6Truth() {
           <TypeWriter text="새벽에 네 잠버릇을 피하며 누워있을 때도," progress={progress} startAt={0.57} endAt={0.67} />
           <TypeWriter text="나는 그냥... 네 옆에 있는 게 좋았다." progress={progress} startAt={0.72} endAt={0.82} />
           {progress > 0.75 && (
-            <div style={{ marginTop: '2rem', opacity: Math.min(1, (progress - 0.75) * 5) }}>
-              <img src="/junoh/images/IMG_5010.webp" alt="정자에서 혼자" style={{ maxWidth: '80%', maxHeight: '40vh', borderRadius: '8px' }} />
+            <div style={{ marginTop: 'var(--sp-xl)', opacity: Math.min(1, (progress - 0.75) * 5) }}>
+              <img src="/junoh/images/IMG_5010.webp" alt="정자에서 혼자" className="section-img" style={{ maxWidth: '80%', maxHeight: '40vh', margin: '0 auto' }} />
             </div>
           )}
           <TypeWriter text="근데 이제 네 옆자리는 다른 사람 거다." progress={progress} startAt={0.85} endAt={0.92} />

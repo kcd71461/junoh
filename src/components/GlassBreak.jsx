@@ -39,5 +39,5 @@ export function GlassBreak({ active }) {
 
   if (!active) return null
 
-  return <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, zIndex: 20, pointerEvents: 'none' }} />
+  return <canvas ref={canvasRef} className="glass-break" />
 }

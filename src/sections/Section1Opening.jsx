@@ -23,14 +23,13 @@ export default function Section1Opening() {
   }, [progress > 0.01])
 
   return (
-    <section ref={sectionRef} className="section" style={{ height: '300vh', background: 'linear-gradient(to bottom, #1a1a2e, #16213e)' }}>
-      <div style={{
-        position: 'sticky', top: 0, height: '100vh',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        animation: shakeActive ? 'shake 0.1s infinite' : 'none',
-      }}>
+    <section ref={sectionRef} className="section" style={{ height: '300vh', background: 'linear-gradient(to bottom, var(--dark-1), var(--dark-2))' }}>
+      <div
+        className="section__sticky"
+        style={shakeActive ? { animation: 'shake 0.1s infinite' } : undefined}
+      >
         <ParticleCanvas mode="stars" direction="down" count={200} />
-        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '0 2rem' }}>
+        <div className="section__content">
           {lines.map((line, i) => (
             <TypeWriter key={i} text={line.text} progress={progress} startAt={line.start} endAt={line.end} />
           ))}

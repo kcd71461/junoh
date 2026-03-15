@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react'
 
 export function Preloader({ onComplete }) {
   const [progress, setProgress] = useState(0)
+  const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress(prev => {
         if (prev >= 100) {
           clearInterval(interval)
+          setHidden(true)
           setTimeout(onComplete, 500)
           return 100
         }
@@ -18,15 +20,12 @@ export function Preloader({ onComplete }) {
   }, [onComplete])
 
   return (
-    <div style={{
-      position: 'fixed', inset: 0, background: '#1a1a2e',
-      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10000,
-    }}>
-      <div style={{ fontSize: '0.9rem', color: '#888', marginBottom: '1rem' }}>로딩중...</div>
-      <div style={{ width: '200px', height: '2px', background: '#333', borderRadius: '1px', overflow: 'hidden' }}>
-        <div style={{ width: `${progress}%`, height: '100%', background: '#f39c12', transition: 'width 0.1s' }} />
+    <div className={`preloader${hidden ? ' preloader--hidden' : ''}`}>
+      <div className="preloader__text">로딩중...</div>
+      <div className="preloader__bar">
+        <div className="preloader__fill" style={{ width: `${progress}%` }} />
       </div>
-      <div style={{ fontSize: '0.8rem', color: '#555', marginTop: '0.5rem' }}>{progress}%</div>
+      <div className="preloader__percent">{progress}%</div>
     </div>
   )
 }

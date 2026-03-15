@@ -57,31 +57,28 @@ export default function Section8Credits() {
   }
 
   return (
-    <section ref={sectionRef} className="section" style={{ height: '300vh', background: '#1a1a2e' }}>
+    <section ref={sectionRef} className="section" style={{ height: '300vh', background: 'var(--dark-1)' }}>
       <ParticleCanvas mode="stars" direction="up" count={150} />
-      <div style={{
-        position: 'sticky', top: 0, height: '100vh',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 2rem',
-      }}>
-        <div style={{ transform: `translateY(${(1 - progress) * 100}%)`, textAlign: 'center', transition: 'transform 0.1s linear' }}>
+      <div className="section__sticky">
+        <div style={{ transform: `translateY(${(1 - progress) * 100}%)`, textAlign: 'center' }}>
           {credits.map((c, i) => (
-            <div key={i} style={{ marginBottom: '2rem' }}>
-              <p style={{ color: '#888', fontSize: '0.85rem', letterSpacing: '0.1em' }}>{c.role}</p>
-              <p style={{ color: '#fff', fontSize: '1.1rem', marginTop: '0.3rem' }}>{c.name}</p>
+            <div key={i} style={{ marginBottom: 'var(--sp-xl)' }}>
+              <p className="credits__role">{c.role}</p>
+              <p className="credits__name">{c.name}</p>
             </div>
           ))}
-          <div style={{ marginTop: '3rem' }}>
-            {disclaimer.map((line, i) => <p key={i} style={{ color: '#666', fontSize: '0.9rem', fontStyle: 'italic' }}>{line}</p>)}
+          <div style={{ marginTop: 'var(--sp-2xl)' }}>
+            {disclaimer.map((line, i) => <p key={i} className="credits__disclaimer">{line}</p>)}
           </div>
           {progress > 0.7 && (
-            <div style={{ marginTop: '3rem', display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-              <button onClick={handleShare} style={{ padding: '12px 24px', background: '#FEE500', color: '#333', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>공유하기</button>
-              <a href={wedding.originalUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '12px 24px', background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', borderRadius: '8px', textDecoration: 'none', fontWeight: 600 }}>원본 청첩장</a>
+            <div style={{ marginTop: 'var(--sp-2xl)', display: 'flex', gap: 'var(--sp-md)', justifyContent: 'center' }}>
+              <button onClick={handleShare} className="credits__share-btn credits__share-btn--kakao">공유하기</button>
+              <a href={wedding.originalUrl} target="_blank" rel="noopener noreferrer" className="credits__share-btn credits__share-btn--original">원본 청첩장</a>
             </div>
           )}
         </div>
         {showCookie && (
-          <p className="monologue" style={{ position: 'absolute', bottom: '2rem', animation: 'fadeIn 1s ease', color: '#888', fontSize: '0.95rem' }}>
+          <p className="monologue" style={{ position: 'absolute', bottom: 'var(--sp-xl)', animation: 'fadeIn 1s ease', color: 'var(--text-light-muted)', fontSize: 'var(--fs-base)' }}>
             ...다음 생엔 내가 먼저 고백할게.
           </p>
         )}

@@ -1,6 +1,23 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 
 export function Toast({ message, visible, duration = 2000, onClose }) {
+  const [mounted, setMounted] = useState(false)
+  const [exiting, setExiting] = useState(false)
+
+  useEffect(() => {
+    if (visible) {
+      setMounted(true)
+      setExiting(false)
+    } else if (mounted) {
+      setExiting(true)
+      const timer = setTimeout(() => {
+        setMounted(false)
+        setExiting(false)
+      }, 300)
+      return () => clearTimeout(timer)
+    }
+  }, [visible])
+
   useEffect(() => {
     if (visible && onClose) {
       const timer = setTimeout(onClose, duration)
@@ -8,22 +25,10 @@ export function Toast({ message, visible, duration = 2000, onClose }) {
     }
   }, [visible, duration, onClose])
 
-  if (!visible) return null
+  if (!mounted) return null
 
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: '2rem',
-      left: '50%',
-      transform: 'translateX(-50%)',
-      background: 'rgba(0,0,0,0.8)',
-      color: '#fff',
-      padding: '12px 24px',
-      borderRadius: '24px',
-      fontSize: '0.9rem',
-      zIndex: 9998,
-      animation: 'fadeInUp 0.3s ease',
-    }}>
+    <div className={`toast${exiting ? ' toast--exit' : ''}`}>
       {message}
     </div>
   )
