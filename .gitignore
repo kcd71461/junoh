@@ -1,6 +1,9 @@
 node_modules/
 dist/
 .superpowers/
+.playwright-mcp/
+test-results/
+*.png
 .env
 .env.local
 .DS_Store
