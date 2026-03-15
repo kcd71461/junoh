@@ -34,7 +34,7 @@
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (min-width: 768px) {
@@ -45,7 +45,7 @@ body {
   font-family: var(--font-body);
   background: var(--color-dark-1);
   color: #fff;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,7 +70,6 @@ body {
 .section {
   position: relative;
   width: 100%;
-  overflow: hidden;
 }
 
 @keyframes bounce {
